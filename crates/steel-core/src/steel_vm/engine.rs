@@ -243,6 +243,12 @@ pub struct Engine {
     pub(crate) id: EngineId,
 }
 
+impl std::fmt::Debug for Engine {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        f.debug_struct("Engine").field("id", &self.id).finish()
+    }
+}
+
 impl Engine {
     pub fn enter_safepoint<T, F: FnMut() -> T>(&mut self, mut thunk: F) -> T {
         let mut res = None;
